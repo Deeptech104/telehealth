@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telehealth Smart System — Full Presentation</title>
+
+  <!-- Reveal.js CSS (CDN) -->
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@4.5.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://unpkg.com/reveal.js@4.5.0/dist/theme/solarized.css" id="theme">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    /* Enhanced slide content card with gradients and animations */
+    .card {
+      background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(0,0,0,0.4));
+      padding: 1.5rem;
+      border-radius: 15px;
+      display: inline-block;
+      max-width: 1000px;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      animation: fadeIn 0.5s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .title { font-size: 2.5rem; font-weight:700; margin-bottom: 0.5rem; color: #4CAF50; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+    .subtitle { font-size: 1.1rem; opacity: 0.95; margin-bottom: 0.8rem; font-style: italic; }
+    .p { font-size: 1.1rem; line-height:1.6; }
+    .bullet { font-size: 1.05rem; line-height:1.6; margin: 0.5rem 0; }
+    .bullet i { color: #4CAF50; margin-right: 0.5rem; }
+    .muted { font-size: 0.9rem; opacity: 0.9; margin-top: 0.8rem; color: #e0e0e0; }
+    .two-col { display:flex; gap: 2.5rem; align-items:flex-start; }
+    .col { flex:1; min-width:220px; }
+    .note-box { background: rgba(76,175,80,0.2); padding:0.8rem; border-radius:8px; margin-top:0.8rem; border-left: 4px solid #4CAF50; }
+    .highlight { background: rgba(76,175,80,0.3); padding: 0.2rem 0.4rem; border-radius: 4px; }
+
+    /* Enhanced responsive design */
+    @media (max-width:840px) {
+      .title { font-size: 1.6rem; }
+      .p, .bullet { font-size: 1rem; }
+      .two-col { flex-direction:column; }
+      .card { padding: 1rem; }
+    }
+
+    /* Enhanced architecture boxes */
+    .arch { display:flex; gap:15px; align-items:center; flex-wrap:wrap; margin-top:0.8rem; }
+    .box { background: linear-gradient(135deg, rgba(76,175,80,0.2), rgba(76,175,80,0.1)); padding: 12px 15px; border-radius:10px; min-width:150px; text-align:center; border: 1px solid rgba(76,175,80,0.3); }
+    .arrow { font-size: 1.8rem; margin: 0 8px; opacity:0.95; color: #4CAF50; }
+
+    /* Enhanced footer */
+    .slide-foot { font-size:0.85rem; color:#e0e0e0; opacity:0.9; margin-top:0.8rem; }
+
+    /* Interactive elements */
+    .clickable { cursor: pointer; transition: background 0.3s; }
+    .clickable:hover { background: rgba(76,175,80,0.2); }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Title -->
+      <section data-background-image="https://images.unsplash.com/photo-1586773860410-1f6a4a6a1b5b?q=80&w=1600&auto=format&fit=crop" data-background-size="cover" data-background-position="center">
+        <div class="card">
+          <div class="title"><i class="fas fa-heartbeat"></i> Telehealth Smart System — Deep Dive</div>
+          <div class="subtitle">Comprehensive coverage: components, knowledge representation, reasoning, logic, applications, case studies, challenges & future</div>
+          <div class="muted">Prepared by: Deepak Sharma — Edit the slides or add your diagrams before presenting</div>
+        </div>
+      </section>
+
+      <!-- Slide: Objectives -->
+      <section data-background-color="#0f3b2f">
+        <div class="card">
+          <div class="title"><i class="fas fa-bullseye"></i> Presentation Objectives</div>
+          <div class="bullet"><i class="fas fa-cogs"></i> Explain telehealth smart system architecture and components</div>
+          <div class="bullet"><i class="fas fa-brain"></i> Show how knowledge is represented and used for inference</div>
+          <div class="bullet"><i class="fas fa-lightbulb"></i> Demonstrate logical reasoning types and examples</div>
+          <div class="bullet"><i class="fas fa-chart-line"></i> Present real-world cases, benefits, challenges, and future trends</div>
+          <div class="slide-foot">Tip: use speaker notes (press 's' in Reveal) for presenter cues.</div>
+        </div>
+        <aside class="notes">
+          Introduce yourself, set the agenda, mention target audience (developers/clinicians).
+        </aside>
+      </section>
+
+      <!-- History & Importance -->
+      <section data-background-image="https://images.unsplash.com/photo-1580281657529-7d5f3b2d6c7f?q=80&w=1600&auto=format&fit=crop">
+        <div class="card">
+          <div class="title"><i class="fas fa-history"></i> History & Importance</div>
+          <div class="p">
+            <i class="fas fa-phone"></i> Telehealth began as rural telephone consults and evolved with broadband, mobile devices & IoT.<br>
+            <i class="fas fa-star"></i> Importance: increases access for remote patients, reduces hospital load, enables continuous monitoring for chronic diseases.
+          </div>
+          <div class="muted">Real impact areas: chronic disease management, elderly care, rural health, pandemic response (COVID-19).</div>
+        </div>
+        <aside class="notes">
+          Mention example: During COVID-19 telehealth adoption accelerated globally — cite local hospital pilots if available.
+        </aside>
+      </section>
+
+      <!-- Core Components (expanded) -->
+      <section data-background-image="https://images.unsplash.com/photo-1586773860410-9f3b0d2bd6d6?q=80&w=1600&auto=format&fit=crop">
+        <div class="card">
+          <div class="title"><i class="fas fa-puzzle-piece"></i> Core Components — Deep Dive</div>
+
+          <div class="two-col">
+            <div class="col">
+              <div class="bullet"><b><i class="fas fa-watch"></i> Sensors & Devices</b><br>• Wearables: smartwatches (HR, SpO₂, ECG)<br>• Medical devices: BP cuffs, glucometers, pulse oximeters<br>• Environmental sensors: motion, fall detection</div>
+
+              <div class="bullet"><b><i class="fas fa-wifi"></i> Connectivity</b><br>• Bluetooth LE (device ↔ phone), Wi-Fi, 4G/5G, LoRa for wide-area low-power</div>
+
+              <div class="bullet"><b><i class="fas fa-server"></i> Edge & Cloud</b><br>• Edge processing for latency-sensitive alerts • Cloud for heavy analytics & storage</div>
+            </div>
+
+            <div class="col">
+              <div class="bullet"><b><i class="fas fa-robot"></i> AI & Knowledge Engines</b><br>• Knowledge bases, rules engines, ML models for anomaly detection & risk scoring</div>
+
+              <div class="bullet"><b><i class="fas fa-mobile-alt"></i> User Interfaces</b><br>• Patient mobile app, clinician dashboards, teleconsult video UI</div>
+
+              <div class="bullet"><b><i class="fas fa-bell"></i> Actuators & Responses</b><br>• Push alerts, SMS/phone calls, automated drug dispensers, caregiver notifications</div>
+            </div>
+          </div>
+
+          <div class="muted">Design note: mix edge & cloud for reliability and privacy — process sensitive data locally when possible.</div>
+        </div>
+        <aside class="notes">
+          Walk through a data flow example: HR from smartwatch → phone → cloud → anomaly detected → clinician alerted.
+        </aside>
+      </section>
+
+      <!-- Architecture Diagram (simple boxes) -->
+      <section data-background-color="#081b2a">
+        <div class="card">
+          <div class="title"><i class="fas fa-sitemap"></i> System Architecture (Flow)</div>
+
+          <div class="arch" role="group" aria-label="architecture">
+            <div class="box"><i class="fas fa-watch"></i> Sensors & Devices<br><small>HR, SpO₂, BP</small></div>
+            <div class="arrow">→</div>
+            <div class="box"><i class="fas fa-mobile-alt"></i> Gateway / Mobile App<br><small>Bluetooth/Wi-Fi</small></div>
+            <div class="arrow">→</div>
+            <div class="box"><i class="fas fa-server"></i> Edge Processing<br><small>Local filtering & alerts</small></div>
+            <div class="arrow">→</div>
+            <div class="box"><i class="fas fa-cloud"></i> Cloud / AI & KR<br><small>Modeling & storage</small></div>
+            <div class="arrow">→</div>
+            <div class="box"><i class="fas fa-user-md"></i> Clinician Dashboard / App<br><small>Decision & action</small></div>
+          </div>
+
+          <div class="muted">Feedback loop: clinician updates rules / model; system adapts (non-monotonic updates).</div>
+        </div>
+        <aside class="notes">
+          Emphasize where privacy protections apply (gateway & cloud), mention encryption & authentication.
+        </aside>
+      </section>
+
+      <!-- Knowledge Representation expanded -->
+      <section data-background-image="https://images.unsplash.com/photo-1550831107-1553da8c8464?q=80&w=1600&auto=format&fit=crop">
+        <div class="card">
+          <div class="title"><i class="fas fa-database"></i> Knowledge Representation (KR) in Telehealth</div>
+
+          <div class="bullet"><b><i class="fas fa-question-circle"></i> Why KR matters:</b> translates clinical knowledge into machine-usable structures for reasoning and safe automation.</div>
+
+          <div class="bullet"><b><i class="fas fa-list"></i> Formats:</b>
+            <ul>
+              <li><i class="fas fa-code"></i> Rules / Production systems — IF conditions THEN actions (good for triage rules)</li>
+              <li><i class="fas fa-project-diagram"></i> Ontologies & Knowledge Graphs — model medical entities and relationships (disease ↔ symptom)</li>
+              <li><i class="fas fa-table"></i> Frames — structured patient records with attributes</li>
+              <li><i class="fas fa-chart-bar"></i> Statistical models — learned tacit knowledge via ML</li>
+            </ul>
+          </div>
+
+          <div class="bullet"><b><i class="fas fa-lightbulb"></i> Examples:</b> 
+            <div class="note-box">Declarative: <code>BP > 140/90 → hypertension=true</code><br>Procedural: series of diagnostic tests to confirm infection<br>Tacit: physician intuition captured by ML (features & patterns)</div>
+          </div>
+        </div>
+        <aside class="notes">
+          Give example of an ontology node: Patient → hasCondition → Hypertension → hasTreatment → ACE inhibitors.
+        </aside>
+      </section>
+
+      <!-- Inference & Reasoning expanded -->
+      <section data-background-image="https://images.unsplash.com/photo-1550831107-1b5c6c37c0f0?q=80&w=1600&auto=format&fit=crop">
+        <div class="card">
+          <div class="title"><i class="fas fa-brain"></i> Inference Techniques & Reasoning (with medical examples)</div>
+
+          <div class="bullet"><b><i class="fas fa-arrow-down"></i> Deduction (General → Specific):</b> safe, rule-driven conclusions.<br>
+            Example rule: <code>IF BP > 140/90 THEN mark hypertension</code><br>
+            Given: Ali's BP reading = 150/95 → Deduction: Ali has hypertension.</div>
+
+          <div class="bullet"><b><i class="fas fa-arrow-up"></i> Induction (Specific → General):</b> learn patterns from data.<br>
+            Example: Many patients with symptoms X,Y,Z later diagnosed with Condition A → model suggests association (probable).</div>
+
+          <div class="bullet"><b><i class="fas fa-search"></i> Abduction (Best Explanation):</b> infer likely cause from observation.<br>
+            Example: Patient has fever + cough → best hypothesis = infection (but need tests to confirm).</div>
+
+          <div class="bullet"><b><i class="fas fa-cogs"></i> Practical use:</b> combine all three — rules for safety-critical, ML for pattern detection, abductive for triage suggestions.</div>
+        </div>
+        <aside class="notes">
+          Stress safety: automatic actions should be constrained by rules; ML outputs used as decision support.
+        </aside>
+      </section>
+
+      <!-- Logic & Truth types -->
+      <section data-background-image="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1600&auto=format&fit=crop">
+        <div class="card">
+          <div class="title"><i class="fas fa-balance-scale"></i> Logic Types & Medical Examples</div>
+
+          <div class="bullet"><b><i class="fas fa-check-circle"></i> Tautology:</b> always true — used in sanity checks (e.g., "patient is either alive or not alive").</div>
+          <div class="bullet"><b><i class="fas fa-times-circle"></i> Contradiction:</b> always false — system should detect contradictory inputs (e.g., both 'allergic=true' and 'no allergies' simultaneously).</div>
+          <div class="bullet"><b><i class="fas fa-question-circle"></i> Contingency:</b> depends on data — most clinical statements (e.g., 'has_infection').</div>
+
+          <div class="bullet"><b><i class="fas fa-list"></i> Logical systems used:</b> Propositional, Predicate (quantifiers for patient sets), Fuzzy (degree of risk), Temporal (time-based trends), Non-monotonic (rules that can be retracted).</div>
+        </div>
+        <aside class="notes">
+          Show a small truth-table on a whiteboard during presentation for P and ¬P if audience is technical.
+        </aside>
+      </section>
+
+      <!-- Epistemology & Knowledge types -->
+      <section data-background-image="https://images.unsplash.com/photo-1588776814546-1f6993d0f7a9?q=80&w=1600&auto=format&fit=crop">
+        <div class="card">
+          <div class="title"><i class="fas fa-book"></i> Epistemology & Types of Knowledge</div>
+
+          <div class="bullet"><b><i class="fas fa-leaf"></i> Nature:</b> what counts as knowledge (measurements, clinical guidelines, expert experience)</div>
+          <div class="bullet"><b><i class="fas fa-flask"></i> Origin:</b> empirical (sensor data) vs rational (clinical rules)</div>
+          <div class="bullet"><b><i class="fas fa-sitemap"></i> Structure:</b> graphs, frames, rules, ML models</div>
+          <div class="bullet"><b><i class="fas fa-tags"></i> Types:</b> Declarative (facts), Procedural (how-to), Tacit (experience — captured by data-driven models)</div>
+        </div>
+      </section>
+
+      <!-- Case Study: Apple Watch ECG -->
+      <section data-background-image="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1600&auto=format&fit=crop">
+        <div class="card">
+          <div class="title"><i class="fas fa-apple-alt"></i> Case Study — Apple Watch (ECG & Arrhythmia Detection)</div>
+
+          <div class="bullet">
+            <i class="fas fa-cogs"></i> Functionality: photoplethysmography (PPG) + single-lead ECG to detect AFib & irregular rhythms.<br>
+            <i class="fas fa-brain"></i> KR & Inference: uses signal processing + ML models for anomaly detection; thresholds trigger notifications.<br>
+            <i class="fas fa-chart-line"></i> Impact: early detection, large-scale screening; integrates with EHR via HealthKit for clinician review.
+          </div>
+
+          <div class="muted">Design lesson: combine sensor accuracy, validated algorithms, and clinician oversight for safe deployment.</div>
+        </div>
+        <aside class="notes">
+          Mention regulatory clearance (FDA) as important for diagnostic claims.
+        </aside>
+      </section>
+
+      <!-- Comparison: Traditional vs Telehealth -->
+      <section data-background-color="#103247">
+        <div class="card">
+          <div class="title"><i class="fas fa-balance-scale"></i> Traditional Care vs Telehealth Smart System</div>
+
+          <div class="two-col">
+            <div class="col">
+              <div class="bullet"><b><i class="fas fa-stethoscope"></i> Traditional</b><br>• Episodic visits<br>• Limited remote monitoring<br>• Reactive care</div>
+            </div>
+            <div class="col">
+              <div class="bullet"><b><i class="fas fa-heartbeat"></i> Telehealth Smart</b><br>• Continuous monitoring<br>• Data-driven proactive care<br>• Remote triage & early alerts</div>
+            </div>
+          </div>
+
+          <div class="muted">Hybrid models (in-person + telehealth) are often the most practical path forward.</div>
+        </div>
+      </section>
+
+      <!-- Applications (expanded) -->
+      <section data-background-image="https://images.unsplash.com/photo-1516251193007-45ef944ab0c6?q=80&w=1600&auto=format&fit=crop">
+        <div class="card">
+          <div class="title"><i class="fas fa-rocket"></i> Applications — Where Telehealth Excels</div>
+
+          <div class="bullet"><i class="fas fa-heart"></i> Chronic disease management (diabetes, hypertension) — remote vitals + alerts</div>
+          <div class="bullet"><i class="fas fa-user-md"></i> Post-operative care & remote monitoring — reduce readmissions</div>
+          <div class="bullet"><i class="fas fa-brain"></i> Mental health teletherapy & remote CBT</div>
+          <div class="bullet"><i class="fas fa-user"></i> Elderly care & fall detection</div>
+          <div class="bullet"><i class="fas fa-map"></i> Rural healthcare access & triage</div>
+        </div>
+      </section>
+
+      <!-- Security & Privacy (expanded) -->
+      <section data-background-image="https://images.unsplash.com/photo-1510511459019-5dda7724fd87?q=80&w=1600&auto=format&fit=crop">
+        <div class="card">
+          <div class="title"><i class="fas fa-shield-alt"></i> Security, Privacy & Regulation</div>
+
+          <div class="bullet"><b><i class="fas fa-lock"></i> Key concerns:</b> Data encryption (in transit & at rest), secure authentication (MFA), role-based access control</div>
+          <div class="bullet"><b><i class="fas fa-gavel"></i> Regulation:</b> HIPAA (US), GDPR (EU) — consent, data minimization, breach notification</div>
+          <div class="bullet"><b><i class="fas fa-cogs"></i> Design strategies:</b> edge processing for sensitive signals, anonymization, audit logs, third-party security audits</div>
+        </div>
+      </section>
+
+      <!-- Challenges (expanded) -->
+      <section data-background-image="https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1600&auto=format&fit=crop">
+        <div class="card">
+          <div class="title"><i class="fas fa-exclamation-triangle"></i> Challenges & Limitations</div>
+
+          <div class="bullet"><i class="fas fa-exchange-alt"></i> Interoperability: diverse vendors, lack of standards for data exchange</div>
+          <div class="bullet"><i class="fas fa-chart-bar"></i> Data quality & bias: noisy sensors, population bias in ML models</div>
+          <div class="bullet"><i class="fas fa-eye"></i> Trust & adoption: clinicians need explainable outputs</div>
+          <div class="bullet"><i class="fas fa-wifi"></i> Infrastructure: connectivity & power in remote areas</div>
+          <div class="bullet"><i class="fas fa-dollar-sign"></i> Cost & reimbursement models (insurance coverage)</div>
+        </div>
+      </section>
+
+      <!-- Ethics & Safety -->
+      <section data-background-color="#262b2f">
+        <div class="card">
+          <div class="title"><i class="fas fa-balance-scale"></i> Ethics & Safety Considerations</div>
+
+          <div class="bullet"><i class="fas fa-handshake"></i> Informed consent for monitoring and data use</div>
+          <div class="bullet"><i class="fas fa-equals"></i> Algorithmic fairness & bias mitigation</div>
+          <div class="bullet"><i class="fas fa-eye"></i> Explainability: clinicians must understand why a model suggests actions</div>
+          <div class="bullet"><i class="fas fa-shield-alt"></i> Fail-safe policies: escalate to human review for critical decisions</div>
+        </div>
+      </section>
+
+      <!-- Future Trends (expanded) -->
+      <section data-background-image="https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=1600&auto=format&fit=crop">
+        <div class="card">
+          <div class="title"><i class="fas fa-forward"></i> Future Trends & Roadmap</div>
+
+          <div class="bullet"><i class="fas fa-robot"></i> AI-powered triage + personalized treatment plans</div>
+          <div class="bullet"><i class="fas fa-clone"></i> Digital twins: simulate patient responses to treatments</div>
+          <div class="bullet"><i class="fas fa-bolt"></i> Edge AI + 6G for ultra-low latency remote intervention</div>
+          <div class="bullet"><i class="fas fa-home"></i> Integration with smart homes & ambient sensors for continuous care</div>
+        </div>
+      </section>
+
+      <!-- Implementation Steps / Roadmap -->
+      <section data-background-color="#0b2d2f">
+        <div class="card">
+          <div class="title"><i class="fas fa-road"></i> Prototype Roadmap — From Idea to Pilot</div>
+
+          <div class="bullet"><i class="fas fa-1"></i> Define scope & use-case (e.g., hypertension monitoring)</div>
+          <div class="bullet"><i class="fas fa-2"></i> Choose sensors & connectivity (validated devices)</div>
+          <div class="bullet"><i class="fas fa-3"></i> Build data pipeline: gateway → edge → cloud</div>
+          <div class="bullet"><i class="fas fa-4"></i> Implement KR: simple rules + knowledge graph</div>
+          <div class="bullet"><i class="fas fa-5"></i> Add ML for risk scoring (validate & monitor)</div>
+          <div class="bullet"><i class="fas fa-6"></i> Pilot with clinicians, collect feedback, iterate</div>
+        </div>
+      </section>
+
+      <!-- Q/A & Summary -->
+      <section data-background-image="https://images.unsplash.com/photo-1532074205216-d0e1f9b9c1cf?q=80&w=1600&auto=format&fit=crop">
+        <div class="card">
+          <div class="title"><i class="fas fa-question-circle"></i> Summary & Questions</div>
+
+          <div class="bullet"><i class="fas fa-cogs"></i> Telehealth smart systems combine sensors, connectivity, AI, KR & clinician workflows.</div>
+          <div class="bullet"><i class="fas fa-shield-alt"></i> Safety, privacy, and clinician trust are as important as technical performance.</div>
+          <div class="bullet"><i class="fas fa-forward"></i> Next steps: choose a focused pilot, evaluate outcomes, scale responsibly.</div>
+
+          <div class="muted">Now — Questions? (Use this slide to invite discussion or demo your prototype)</div>
+        </div>
+      </section>
+
+      <!-- Thank you -->
+      <section data-background-image="https://images.unsplash.com/photo-1516251193007-45ef944ab0c6?q=80&w=1600&auto=format&fit=crop">
+        <div class="card">
+          <div class="title"><i class="fas fa-heart"></i> Thank you!</div>
+          <div class="subtitle">Contact: Deepak Sharma — add your email/phone here</div>
+          <div class="muted">Tip: Edit the content & add local case data or screenshots of your prototype for live demo.</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Reveal.js scripts -->
+  <script src="https://unpkg.com/reveal.js@4.5.0/dist/reveal.js"></script>
+  <script>
+    Reveal.initialize({
+      hash: true,
+      center: true,
+      slideNumber: true,
+      controls: true,
+      progress: true,
+      transition: 'fade',
+      transitionSpeed: 'slow',
+      backgroundTransition: 'slide',
+      dependencies: [
+        { src: 'https://unpkg.com/reveal.js@4.5.0/plugin/markdown/markdown.js' },
+        { src: 'https://unpkg.com/reveal.js@4.5.0/plugin/notes/notes.js', async: true },
+        { src: 'https://unpkg.com/reveal.js@4.5.0/plugin/search/search.js', async: true },
+        { src: 'https://unpkg.com/reveal.js@4.5.0/plugin/highlight/highlight.js', async: true },
+        { src: 'https://unpkg.com/reveal.js@4.5.0/plugin/zoom/zoom.js', async: true }
+      ]
+    });
+  </script>
+</body>
+</html>
